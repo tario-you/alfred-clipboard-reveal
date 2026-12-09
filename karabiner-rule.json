@@ -1,0 +1,38 @@
+{
+    "title": "Alfred Clipboard Reveal",
+    "rules": [
+        {
+            "description": "Alfred clipboard viewer (Option+C): Cmd+Return reveals the selected item in Finder",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": { "key_code": "c", "modifiers": { "mandatory": ["option"] } },
+                    "to": [
+                        { "key_code": "c", "modifiers": ["left_option"] },
+                        { "set_variable": { "name": "alfred_clipboard_viewer", "value": 1 } },
+                        { "shell_command": "'__HELPER__' --watch" }
+                    ]
+                },
+                {
+                    "type": "basic",
+                    "from": { "key_code": "return_or_enter", "modifiers": { "mandatory": ["command"] } },
+                    "conditions": [{ "type": "variable_if", "name": "alfred_clipboard_viewer", "value": 1 }],
+                    "to": [
+                        { "shell_command": "'__HELPER__'" },
+                        { "key_code": "return_or_enter" },
+                        { "set_variable": { "name": "alfred_clipboard_viewer", "value": 0 } }
+                    ]
+                },
+                {
+                    "type": "basic",
+                    "from": { "key_code": "spacebar", "modifiers": { "mandatory": ["command"] } },
+                    "conditions": [{ "type": "variable_if", "name": "alfred_clipboard_viewer", "value": 1 }],
+                    "to": [
+                        { "key_code": "spacebar", "modifiers": ["left_command"] },
+                        { "set_variable": { "name": "alfred_clipboard_viewer", "value": 0 } }
+                    ]
+                }
+            ]
+        }
+    ]
+}
